@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root{
+  --bg: #121a1f;
+  --text: #e9eef2;
+  --track-on: #2f7b73;
+  --track-off: #5e7384;
+  --thumb: #bff9ee;
+  --ring: 0 0 0 3px #2f7b7333;
+  --chip: #242c33;
+  --text: #e9eef2;
+  --muted: #2f7b73;
+  --ring: 0 0 0 3px #2f7b7333;
+  --size: 50px;
+  --gap: 12px;
+  font-synthesis-weight: none;
+}
+
+body {
+  background-color: #171A20;
+}
+
+.background {
+  background-color: #10171d;
+}
+
+.background1 {
+  background-color: #1F242A;
+}
+
+.background2 {
+  background-color: #323A40;
+}
+
+.background3 {
+  background-color: #318670;
+}
+
+.border1 {
+  border: 2px solid #318670;
+}
+
+button {
+  cursor: pointer;
+}
+
+.text1 {
+  font-size: 1.25em;
+  color: white;
+}
+
+.text2 {
+  font-size: 1.0em;
+  color: #318670;
+}
+
+.text3 {
+  font-size: 1.2em;
+  color:#5e7384;
+}
+
+.logo {
+  font-size: 1.75em;
+  color: white;
+  font-weight: bold;
+}
+
+.logo2 {
+  font-size: 3em;
+  color: white;
+  font-weight: bold;
+}
+
+.subtitle1 {
+  font-size: 2.75em;
+  color: white;
+  font-weight: bold;
+}
+
+.subtitle2 {
+  font-size: 2.0em;
+  color: white;
+}
+
+.title {
+  font-size: 1.5em;
+  color: white;
+  font-weight: bold;
+}
+
+.title2 {
+  font-size: 4em;
+  color: white;
+  font-weight: bold;
+}
+
+.title3 {
+  font-size: 2em;
+  color: white;
+  font-weight: bold;
+}
+
+.row{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 8px;
+}
+
+.toggle{display:inline-flex; align-items:center; cursor:pointer}
+.toggle input{position:absolute; opacity:0; pointer-events:none}
+
+.track{
+  width:60px; height:30px; border-radius:999px; display:inline-flex; align-items:center;
+  padding:6px; transition:background .25s ease, opacity .25s ease;
+  background:var(--track-off);
+  position:relative;
+}
+.thumb{
+  width:22px; height:22px; border-radius:50%;
+  background:var(--thumb);
+  transform:translateX(0);
+  transition:transform .25s ease, box-shadow .2s ease;
+  box-shadow:0 1px 0 rgba(0,0,0,.15), 0 8px 20px rgba(0,0,0,.25);
+}
+
+.daypicker{
+  display:flex; align-items:center; gap: var(--gap);
+  border:0;
+}
+
+.daypicker .day{
+  position:absolute; opacity:0; pointer-events:none;
+}
+
+.daypicker label{
+  width: var(--size); height: var(--size);
+  display:grid; place-items:center;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--muted);
+  font-weight: 700; letter-spacing: .04em;
+  transition: color .2s ease, transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+  user-select:none; cursor:pointer;
+}
+.daypicker label:hover{ transform: translateY(-1px); }
+
+.daypicker .day:checked + label{
+  color: var(--text);
+}
+
+.daypicker .day:focus-visible + label{
+  box-shadow: var(--ring);
+}
+
+.daypicker .day:disabled + label{
+  opacity: .45; cursor:not-allowed;
+}
+
+.toggle input:checked + .track{ background:var(--track-on); }
+.toggle input:checked + .track .thumb{ transform:translateX(26px); }
+
+.toggle input:focus-visible + .track{ box-shadow:var(--ring); }
+
+.toggle input:disabled + .track{ opacity:.6; cursor:not-allowed; }
+.toggle input:disabled + .track .thumb{ box-shadow:0 1px 0 rgba(0,0,0,.1); }
