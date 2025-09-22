@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const BASE_URL = 'http://192.168.0.50:8000/api/'
+const BASE_URL = 'https://suntrack-api.onrender.com/api/'
 
 const ACCESS_KEY = 'st_access'
 const REFRESH_KEY = 'st_refresh'

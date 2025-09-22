@@ -1,6 +1,6 @@
 import googleIcon from '../assets/icons/google-icon.svg'
 
-const AUTH_BASE = import.meta.env.VITE_AUTH_BASE || 'http://127.0.0.1:8000/'
+const AUTH_BASE = import.meta.env.VITE_AUTH_BASE || 'https://suntrack-api.onrender.com/'
 
 export function PrimaryBtn({ onClick, children, className = '' }) {
     return(

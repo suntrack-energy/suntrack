@@ -19,7 +19,7 @@ export function Menu () {
         <div>
           <nav className='flex items-center gap-20 text-white'>
             <a href="/profile">Perfil</a>
-            <a href="#">Ajuda</a>
+            <a href="/help">Ajuda</a>
           </nav>
         </div>
       </div>

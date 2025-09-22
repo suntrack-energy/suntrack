@@ -1,6 +1,5 @@
 import { Menu, Footer } from '../partials/Partials.jsx'
 import { logout, get_me } from '../endpoints/Api.jsx'
-import profileImage from '../assets/items/profile-picture.png'
 
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
@@ -14,7 +13,6 @@ const Profile = () => {
     const fetchMe = async () => {
       const data = await get_me()
       if (!data) {
-        // não autenticado ou refresh falhou
         nav('/login')
         return
       }
@@ -52,7 +50,6 @@ const Profile = () => {
       <section className='flex justify-center gap-100'>
         <div className='flex flex-col justify-center items-center'>
           <div className='flex flex-col w-100 gap-5'>
-            <img className='rounded-full mb-5' src={profileImage} alt="Foto de perfil" />
             <h1 className='title3 text-center'>{displayName}</h1>
             <p className='text3 text-center'>{me?.email ?? '—'}</p>
 
@@ -90,10 +87,10 @@ const Profile = () => {
           </div>
 
           <div className='flex flex-col w-100 gap-2 p-5 rounded-md background1 w-150'>
-            <h1 className='title'>Aprimorar plano</h1>
-            <p className='text3'>Aprimore o seu plano aqui mesmo</p>
+            <h1 className='title'>Temos um app</h1>
+            <p className='text3'>Faça dowload do app aqui mesmo</p>
             <a href="#" className='background2 p-5 rounded-md text-center text-white'>
-              Aprimorar plano
+              Download
             </a>
           </div>
         </div>

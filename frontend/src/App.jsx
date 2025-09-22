@@ -6,6 +6,7 @@ import Index from './pages/Index.jsx'
 import Profile from './pages/Profile.jsx'
 import AboutUs from './pages/AboutUs.jsx'
 import Download from './pages/Download.jsx'
+import Help from './pages/Help.jsx'
 
 import PrivateRoute from './widgets/PrivateRoute.jsx'
 
@@ -17,6 +18,7 @@ function App() {
       <AuthProvider>
         <Routes>
         <Route path='/' element={<PrivateRoute><Index /></PrivateRoute>} />
+        <Route path='/help' element={<Help />} />
         <Route path='/login' element={<Login />} />
         <Route path='/register' element={<Register />} />
         <Route path='/profile' element={<PrivateRoute><Profile /></PrivateRoute>} />
